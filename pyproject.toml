@@ -1,0 +1,27 @@
+[project]
+name = "apiscan"
+version = "0.1.0"
+description = "A small OWASP API Security Top 10 checker driven by an OpenAPI file"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Seif Eddine Mejrissi"}]
+dependencies = ["requests>=2.31", "PyYAML>=6.0", "Jinja2>=3.1"]
+
+[project.optional-dependencies]
+demo = ["Flask>=3.0", "PyJWT>=2.8"]
+dev = ["Flask>=3.0", "PyJWT>=2.8", "pytest>=8.0"]
+
+[project.scripts]
+apiscan = "apiscan.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["apiscan*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

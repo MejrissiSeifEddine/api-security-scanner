@@ -7,7 +7,7 @@ API for a set of common problems from the
 It is a personal learning project. I wrote it to turn the manual checks I do
 when testing an API (replay a request without the token, replay it as another
 user, look at what the response really contains) into something repeatable.
-It is deliberately small: about 700 lines of Python, seven checks, no plugins.
+It is deliberately small: under 900 lines of Python, seven checks, no plugins.
 It is not a replacement for OWASP ZAP, Burp Suite or a manual test.
 
 **Only scan APIs you own or have written permission to test.** The tool refuses

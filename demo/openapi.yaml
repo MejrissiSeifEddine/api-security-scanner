@@ -1,0 +1,111 @@
+openapi: 3.0.3
+info:
+  title: Demo notes API
+  version: "1.0"
+  description: Local scan target shipped with apiscan. Not a real service.
+servers:
+  - url: http://127.0.0.1:5001
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      security: []
+      responses:
+        "200":
+          description: Service status
+  /login:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username: {type: string}
+                password: {type: string}
+      responses:
+        "200":
+          description: A bearer token
+        "401":
+          description: Wrong credentials
+        "429":
+          description: Too many attempts
+  /notes:
+    get:
+      responses:
+        "200":
+          description: Notes of the authenticated user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Note"
+  /notes/{noteId}:
+    get:
+      parameters:
+        - name: noteId
+          in: path
+          required: true
+          schema: {type: integer}
+      responses:
+        "200":
+          description: One note owned by the authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Note"
+        "404":
+          description: Not found, or not yours
+  /users/me:
+    get:
+      responses:
+        "200":
+          description: Profile of the authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    patch:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                display_name: {type: string}
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+  /admin/stats:
+    get:
+      responses:
+        "200":
+          description: Usage counters
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Note:
+      type: object
+      properties:
+        id: {type: integer}
+        owner_id: {type: integer}
+        text: {type: string}
+    User:
+      type: object
+      properties:
+        id: {type: integer}
+        username: {type: string}
+        role: {type: string}
+        display_name: {type: string}

@@ -1,0 +1,41 @@
+# Scan configuration for the bundled demo API (python -m demo.app).
+base_url: http://127.0.0.1:5001
+spec: openapi.yaml
+
+# You must own the target or have written permission to test it.
+authorized: true
+
+# Seconds to wait between two requests.
+delay: 0.05
+
+# Two ordinary accounts. The first one is "user A", the second "user B".
+# `params` lists the path-parameter values that belong to each user:
+# note 1 is Alice's, note 2 is Bob's.
+users:
+  alice:
+    login:
+      path: /login
+      body: {username: alice, password: alice-demo-password}
+      token_field: token
+    params: {noteId: 1}
+  bob:
+    login:
+      path: /login
+      body: {username: bob, password: bob-demo-password}
+      token_field: token
+    params: {noteId: 2}
+
+# Optional: one endpoint to test for rate limiting (20 requests, never more than 50).
+rate_limit:
+  method: POST
+  path: /login
+  body: {username: rate-limit-probe, password: wrong-on-purpose}
+  requests: 20
+
+# Optional: the only check that writes data. Both settings are needed.
+allow_writes: true
+mass_assignment:
+  method: PATCH
+  path: /users/me
+  verify_path: /users/me
+  fields: {role: admin}
